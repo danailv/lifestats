@@ -10,6 +10,7 @@ import { ShareCard } from "./components/share/ShareCard"
 import { BodyStats } from "./components/stats/BodyStats"
 import { LifeStats } from "./components/stats/LifeStats"
 import { UniverseStats } from "./components/stats/UniverseStats"
+import { Story } from "./components/story/Story"
 import { TimelineStats } from "./components/timeline/TimelineStats"
 import { useNow } from "./hooks/useNow"
 import { loadTheme, loadUser, saveTheme, saveUser, type Theme } from "./lib/storage"
@@ -101,11 +102,17 @@ function Results({ user }: { user: UserData }) {
   // The live counter ticks on its own; everything else only needs a refresh now and then.
   const now = useNow(60_000)
   const results = useMemo(() => calculate(user, now), [user, now])
+  const [storyOpen, setStoryOpen] = useState(false)
+
+  const closeStory = (section?: string) => {
+    setStoryOpen(false)
+    if (section) document.getElementById(section)?.scrollIntoView()
+  }
 
   return (
     <>
       <main className="mx-auto max-w-6xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
-        <LifeStats results={results} name={user.name} />
+        <LifeStats results={results} name={user.name} onPlayStory={() => setStoryOpen(true)} />
         <BodyStats results={results} sleepHours={user.sleepHours} />
         <UniverseStats results={results} />
         <LifeCalendar results={results} now={now} />
@@ -114,6 +121,7 @@ function Results({ user }: { user: UserData }) {
         <Milestones results={results} />
         <ShareCard results={results} name={user.name} />
       </main>
+      {storyOpen && <Story results={results} name={user.name} onClose={closeStory} />}
       <footer className="border-t border-line px-4 py-8 text-center text-sm text-muted">
         Your details stay in this browser. Body figures are estimates based on adult averages.
       </footer>

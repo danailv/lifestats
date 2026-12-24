@@ -24,6 +24,8 @@ export const AVERAGES = {
   dreamingShareOfSleep: 0.22,
 }
 
+export const EARTH_CIRCUMFERENCE_KM = 40_075
+export const HOURS_PER_YEAR = 8766
 const MINUTES_PER_DAY = 1440
 const DAYS_PER_YEAR = 365.25
 const LUNAR_MONTH_DAYS = 29.530588

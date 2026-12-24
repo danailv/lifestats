@@ -1,10 +1,19 @@
 import { useEffect } from "react"
+import { Play } from "lucide-react"
 import type { CalculationResults } from "../../calculations/types"
 import { useNow } from "../../hooks/useNow"
+import { useReveal } from "../../hooks/useReveal"
 import { formatCountdown, formatDate, formatWhole, plural } from "../../lib/format"
+import { Button } from "../ui/Button"
+import { CountUp } from "../ui/CountUp"
 import { StatCard } from "../ui/StatCard"
 
-export function LifeStats({ results, name }: { results: CalculationResults; name: string }) {
+export function LifeStats({ results, name, onPlayStory }: {
+  results: CalculationResults
+  name: string
+  onPlayStory: () => void
+}) {
+  const ref = useReveal<HTMLElement>()
   const { age, totals, nextBirthday, nextMilestone, birthMoment } = results
   const isBirthday = nextBirthday.daysUntil === 0
 
@@ -17,7 +26,7 @@ export function LifeStats({ results, name }: { results: CalculationResults; name
   }, [isBirthday])
 
   return (
-    <section aria-labelledby="life-title">
+    <section ref={ref} aria-labelledby="life-title">
       <h1 id="life-title" className="text-xl text-muted sm:text-2xl">
         {isBirthday && `Happy birthday${name ? `, ${name}` : ""}! `}
         {name && !isBirthday ? `${name}, you` : "You"} have been alive for
@@ -26,6 +35,9 @@ export function LifeStats({ results, name }: { results: CalculationResults; name
       <p className="mt-4 text-lg text-muted sm:text-xl">
         That's {plural(age.years, "year")}, {plural(age.months, "month")} and {plural(age.days, "day")}.
       </p>
+      <Button className="mt-6" onClick={onPlayStory}>
+        <Play className="size-4 fill-current" aria-hidden />Play your story
+      </Button>
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         <Upcoming
@@ -61,7 +73,7 @@ function LiveSeconds({ birthMoment }: { birthMoment: Date }) {
   const seconds = Math.max(0, (now.getTime() - birthMoment.getTime()) / 1000)
   return (
     <p className="mt-2 text-[clamp(2.25rem,10vw,7rem)] leading-none font-bold tracking-tighter tabular-nums">
-      {formatWhole(seconds)}
+      <CountUp value={formatWhole(seconds)} />
       <span className="mt-2 block text-2xl font-medium tracking-tight text-accent sm:text-3xl">seconds</span>
     </p>
   )

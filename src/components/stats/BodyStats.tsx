@@ -2,6 +2,7 @@ import { Droplet, Eye, Footprints, Heart, Moon, Sparkles, Utensils, Waves, Wind,
 import { AVERAGES } from "../../calculations/engine"
 import type { CalculationResults } from "../../calculations/types"
 import { formatBig, formatDecimal, formatWhole } from "../../lib/format"
+import { CountUp } from "../ui/CountUp"
 import { Section } from "../ui/Section"
 import { StatCard } from "../ui/StatCard"
 
@@ -40,7 +41,7 @@ function Feature({ icon: Icon, iconClass, value, label, note }: {
   return (
     <div className="rounded-xl border border-line bg-surface p-6">
       <Icon className={`size-14 ${iconClass}`} strokeWidth={1.5} aria-hidden />
-      <p className="mt-6 text-3xl font-bold tracking-tight">{value}</p>
+      <p className="mt-6 text-3xl font-bold tracking-tight tabular-nums"><CountUp value={value} /></p>
       <p className="text-lg">{label}</p>
       <p className="mt-2 text-sm text-muted">{note}</p>
     </div>

@@ -1,15 +1,15 @@
+import { EARTH_CIRCUMFERENCE_KM, HOURS_PER_YEAR } from "../../calculations/engine"
 import type { CalculationResults } from "../../calculations/types"
 import { formatDecimal, formatWhole } from "../../lib/format"
+import { CountUp } from "../ui/CountUp"
 import { Section } from "../ui/Section"
 import { StatCard } from "../ui/StatCard"
 
-const EARTH_CIRCUMFERENCE_KM = 40_075
 const MOON_DISTANCE_KM = 384_400
 const OLYMPIC_POOL_LITERS = 2_500_000
 const BATHTUB_LITERS = 150
 const LITERS_PER_BREATH = 0.5
 const BALLOON_LITERS = 2_800_000
-const HOURS_PER_YEAR = 8766
 
 export function FunComparisons({ results }: { results: CalculationResults }) {
   const { body, calendarFacts } = results
@@ -27,7 +27,7 @@ export function FunComparisons({ results }: { results: CalculationResults }) {
       <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {comparisons.map(({ value, text }) => (
           <li key={text} className="border-t border-line py-5">
-            <p className="text-3xl font-bold tracking-tight">{value}</p>
+            <p className="text-3xl font-bold tracking-tight tabular-nums"><CountUp value={value} /></p>
             <p className="mt-1 text-muted">{text}</p>
           </li>
         ))}

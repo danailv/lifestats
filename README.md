@@ -16,8 +16,9 @@ npm run check    # lint, tests, type check and production build
 
 - `src/calculations/engine.ts`: all the numbers, with the averages they use
 - `src/calculations/events.ts`: the world events in the timeline
+- `src/components/story/`: the full-screen story; its slides are in `slides.ts`
 - `src/components/`: one folder per section of the page
-- `tests/`: tests for the calculations
+- `tests/`: tests for the calculations, story slides and count-up text
 
 ## Deploy
 

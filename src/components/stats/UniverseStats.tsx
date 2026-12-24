@@ -1,6 +1,7 @@
 import { Moon, Orbit, Rocket, Zap } from "lucide-react"
 import type { CalculationResults, PlanetAge } from "../../calculations/types"
 import { formatBig, formatDecimal, formatWhole } from "../../lib/format"
+import { CountUp } from "../ui/CountUp"
 import { Section } from "../ui/Section"
 import { StatCard } from "../ui/StatCard"
 
@@ -41,7 +42,7 @@ export function UniverseStats({ results }: { results: CalculationResults }) {
                   <span className="ml-2 text-sm text-muted">{formatWhole(Math.round(planet.yearDays))}-day year</span>
                 </dt>
                 <dd className="ml-auto text-lg font-semibold tabular-nums">
-                  {planet.age < 1 ? planet.age.toFixed(2) : planet.age.toFixed(1)}
+                  <CountUp value={planet.age < 1 ? planet.age.toFixed(2) : planet.age.toFixed(1)} />
                 </dd>
               </div>
             ))}

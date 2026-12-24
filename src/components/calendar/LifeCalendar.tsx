@@ -1,6 +1,7 @@
 import { useState, type PointerEvent } from "react"
 import { addDays, addMonths, daysBetween, startOfDay } from "../../calculations/dates"
 import type { CalculationResults } from "../../calculations/types"
+import { cellsPath } from "../../lib/cells"
 import { formatDate, plural } from "../../lib/format"
 import { Choice } from "../ui/Choice"
 import { Section } from "../ui/Section"
@@ -122,13 +123,4 @@ function describeCell(view: View, index: number, birthDay: Date): string {
     view === "weeks" ? addDays(addMonths(birthDay, years * 12), rest * 7) : addMonths(birthDay, (index * 12) / perYear)
   const age = rest === 0 ? `Age ${years}` : `Age ${years} and ${plural(rest, unit)}`
   return `${age}, from ${formatDate(start)}`
-}
-
-/** One path for a run of squares, so thousands of cells cost a single element. */
-function cellsPath(from: number, to: number, columns: number): string {
-  let path = ""
-  for (let i = from; i < to; i++) {
-    path += `M${(i % columns) + 0.1} ${Math.floor(i / columns) + 0.1}h.8v.8h-.8z`
-  }
-  return path
 }
